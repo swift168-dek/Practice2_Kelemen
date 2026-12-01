@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог онлайн-курсів і форма додавання навчальної програми.">
+  <title>Онлайн-курси — Освітня платформа</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="index.html" aria-label="Освітня платформа — головна"><span class="brand-mark">ОК</span><span>Освітня платформа<small>Навчайся у власному темпі</small></span></a><nav class="menu" aria-label="Основна навігація"><a href="index.html">Головна</a><a class="active" href="courses.html" aria-current="page">Курси</a><a href="categories.html">Напрями</a></nav></header>
+  <main>
+    <section class="page-intro"><p class="eyebrow">Навчальний каталог · 01</p><h1>Онлайн-курси</h1><p class="lead">Практичні навчальні програми, які допоможуть опанувати нові інструменти та впевнено рухатися далі.</p></section>
+    <section class="data-panel" aria-labelledby="courses-heading"><div class="panel-heading"><div><p class="eyebrow">Каталог програм</p><h2 id="courses-heading">Популярні курси <span class="count-pill">6 курсів</span></h2></div><span class="panel-caption">Оновлено · 01 грудня 2026</span></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">№</th><th scope="col">Назва курсу</th><th scope="col">Напрям</th><th scope="col">Тривалість</th><th scope="col">Рівень</th><th scope="col">Формат</th></tr></thead><tbody>
+        <tr><td class="row-number">01</td><td><strong>Основи веброзробки</strong></td><td>Технології</td><td>8 тижнів</td><td><span class="tag">Початковий</span></td><td>Відеоуроки</td></tr>
+        <tr><td class="row-number">02</td><td><strong>Python для початківців</strong></td><td>Технології</td><td>10 тижнів</td><td><span class="tag">Початковий</span></td><td>Онлайн-практика</td></tr>
+        <tr><td class="row-number">03</td><td><strong>UI/UX дизайн інтерфейсів</strong></td><td>Дизайн</td><td>6 тижнів</td><td><span class="tag">Середній</span></td><td>Проєктний</td></tr>
+        <tr><td class="row-number">04</td><td><strong>Основи цифрового маркетингу</strong></td><td>Бізнес</td><td>5 тижнів</td><td><span class="tag">Початковий</span></td><td>Відеоуроки</td></tr>
+        <tr><td class="row-number">05</td><td><strong>Робота з даними в Excel</strong></td><td>Технології</td><td>4 тижні</td><td><span class="tag">Початковий</span></td><td>Онлайн-практика</td></tr>
+        <tr><td class="row-number">06</td><td><strong>Графічний дизайн: старт</strong></td><td>Дизайн</td><td>7 тижнів</td><td><span class="tag">Середній</span></td><td>Проєктний</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="form-panel" id="add-course" aria-labelledby="form-heading">
+      <div class="form-intro"><p class="eyebrow">Тест надсилання</p><h2 id="form-heading">Додати курс</h2><p>Уведіть дані навчальної програми, виберіть метод і перегляньте запит у вкладці Network.</p><div class="method-note"><strong>POST</strong><span>Дані у Form Data</span><i></i><strong>GET</strong><span>Параметри в URL</span></div></div>
+      <form id="course-form" method="post" action="https://httpbin.org/post" target="_blank">
+        <div class="form-grid">
+          <div class="field field-wide"><label for="course-name">Назва курсу <span>*</span></label><input id="course-name" name="CourseName" required maxlength="100" placeholder="Наприклад, Основи веброзробки"></div>
+          <div class="field"><label for="instructor">Викладач <span>*</span></label><input id="instructor" name="Instructor" required maxlength="60" placeholder="Ім’я та прізвище"></div>
+          <div class="field"><label for="category">Напрям</label><select id="category" name="Category"><option value="Технології">Технології</option><option value="Дизайн">Дизайн</option><option value="Бізнес">Бізнес</option></select></div>
+          <div class="field"><label for="duration">Тривалість (тижнів)</label><input id="duration" name="DurationWeeks" type="number" min="1" max="52" placeholder="8"></div>
+          <div class="field"><label for="level">Рівень</label><select id="level" name="Level"><option value="Початковий">Початковий</option><option value="Середній">Середній</option><option value="Просунутий">Просунутий</option></select></div>
+        </div>
+        <div class="form-bottom"><div class="method-control"><label for="method">Метод запиту</label><select id="method"><option value="post" selected>POST · Form Data</option><option value="get">GET · Query String</option></select></div><button class="button button-primary" type="submit">Надіслати курс</button></div>
+        <p class="form-footnote">Відповідь httpbin відкриється в окремій вкладці. Використовуйте лише тестові дані.</p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© 2026 Освітня платформа</span><span>Практична робота · Онлайн-курси</span></footer>
+</body>
+</html>
+
+
