@@ -1,31 +1,99 @@
-html {
-  font-size: 14px;
-}
 
-@media (min-width: 768px) {
-  html {
+html {
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: #f3f5f9;
+    color: #334155;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Навігаційне меню */
+.custom-navbar {
+    background-color: #192b49;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar-brand {
+    font-size: 22px;
+}
+
+.navbar-dark .nav-link {
+    color: #ffffff;
+}
+
+    .navbar-dark .nav-link:hover {
+        color: #93c5fd;
+    }
+
+/* Заголовки */
+h1, h2, h3, h4 {
+    color: #192b49;
+}
+
+/* Таблиця */
+.table {
+    background-color: white;
+    vertical-align: middle;
+}
+
+/* Картки курсів */
+.course-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+    transition: transform 0.2s;
+}
+
+    .course-card:hover {
+        transform: translateY(-4px);
+    }
+
+/* Вартість курсу */
+.course-price {
+    color: #2563eb;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Кнопки */
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+/* Підвал */
+.footer {
+    position: static;
+    margin-top: auto;
+    padding: 20px 0;
+    background-color: #192b49;
+    color: white;
+    font-size: 14px;
+}
+
+/* Виправлення розташування підвалу */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin-bottom: 0;
+}
+
+    body > .container {
+        flex: 1;
+    }
+
+footer.footer {
+    position: static !important;
+    bottom: auto !important;
+    width: 100%;
+    margin-top: auto;
+    padding: 20px 0;
+    line-height: normal !important;
+    white-space: normal !important;
 }

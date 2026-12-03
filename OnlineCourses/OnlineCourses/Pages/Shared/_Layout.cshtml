@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>@ViewData["Title"] - Онлайн-курси</title>
+    <title>@ViewData["Title"] – Онлайн-курси</title>
 
     <script type="importmap"></script>
 
@@ -16,38 +16,43 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom mb-3">
+        <nav class="navbar navbar-expand-md navbar-dark custom-navbar mb-4">
             <div class="container">
 
-                <a class="navbar-brand" asp-page="/Index">
+                <a class="navbar-brand fw-bold" asp-page="/Index">
                     Онлайн-курси
                 </a>
 
-                <div class="navbar-collapse">
-                    <ul class="navbar-nav flex-grow-1">
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarMenu"
+                        aria-controls="navbarMenu"
+                        aria-expanded="false"
+                        aria-label="Меню">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+                    <ul class="navbar-nav ms-auto">
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Index">
-                                Головна
-                            </a>
+                            <a class="nav-link" asp-page="/Index">Головна</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/About">
-                                Про нас
-                            </a>
+                            <a class="nav-link" asp-page="/Courses/Index">Курси</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Contacts">
-                                Контакти
-                            </a>
+                            <a class="nav-link" asp-page="/Instructors/Index">Викладачі</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Courses/Index">
-                                Курси
-                            </a>
+                            <a class="nav-link" asp-page="/About">Про нас</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Contacts">Контакти</a>
                         </li>
 
                     </ul>
@@ -62,9 +67,10 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="footer text-center">
         <div class="container">
-            &copy; 2026 - Онлайн-курси
+            &copy; @DateTime.Now.Year – Онлайн-курси.
+            Усі права захищено.
         </div>
     </footer>
 

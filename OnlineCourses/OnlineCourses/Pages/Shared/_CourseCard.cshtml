@@ -1,0 +1,40 @@
+﻿@model Course
+
+<div class="card course-card h-100">
+    <div class="card-body">
+
+        <h5 class="card-title">@Model.Title</h5>
+
+        <p><strong>Викладач:</strong> @Model.InstructorName</p>
+
+        <p>
+            <strong>Дата початку:</strong>
+            @Model.StartDate.ToString("dd.MM.yyyy")
+        </p>
+
+        <p><strong>Тривалість:</strong> @Model.Hours год.</p>
+
+        @if (Model.Cost == 0)
+        {
+            <span class="badge bg-success">Безкоштовно</span>
+        }
+        else
+        {
+            <p class="course-price">
+                @Model.Cost.ToString("N2") грн
+            </p>
+        }
+
+        <hr />
+
+        @if (Model.IsAvailable)
+        {
+            <span class="text-success">Запис відкрито</span>
+        }
+        else
+        {
+            <span class="text-danger">Запис закрито</span>
+        }
+
+    </div>
+</div>
