@@ -1,0 +1,20 @@
+﻿@page "{name?}"
+@model OnlineCourses.Pages.Courses.DetailsModel
+@{
+    ViewData["Title"] = "Інформація про курс";
+}
+
+<h1>Інформація про курс</h1>
+
+@if (string.IsNullOrEmpty(Model.CourseName))
+{
+    <p>Вкажіть назву курсу в адресному рядку.</p>
+}
+else
+{
+    <p>Інформація про: @Model.CourseName</p>
+}
+
+<a asp-page="/Courses/Index">
+    Повернутися до списку курсів
+</a>
