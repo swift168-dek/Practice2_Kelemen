@@ -8,7 +8,7 @@
 
 <p>Оберіть курс, який вас цікавить.</p>
 
-<div class="mb-4">
+<div class="mb-4 d-flex flex-wrap gap-2">
 
     <a asp-page="./Index"
        asp-route-view="table"
@@ -20,6 +20,10 @@
        asp-route-view="cards"
        class="btn @(Model.ViewMode == "cards" ? "btn-primary" : "btn-outline-primary")">
         Картки
+    </a>
+
+    <a asp-page="./Create" class="btn btn-success ms-auto">
+        + Додати курс
     </a>
 
 </div>
@@ -43,11 +47,11 @@ else if (Model.ViewMode == "table")
                     <th class="text-end">Години</th>
                     <th class="text-end">Вартість</th>
                     <th>Статус</th>
+                    <th>Дії</th>
                 </tr>
             </thead>
 
             <tbody>
-
                 @foreach (var course in Model.Courses)
                 {
                     <tr class="@(course.Cost == 0 ? "table-success" : "")">
@@ -58,9 +62,7 @@ else if (Model.ViewMode == "table")
 
                         <td>@course.InstructorName</td>
 
-                        <td>
-                            @course.StartDate.ToString("dd.MM.yyyy")
-                        </td>
+                        <td>@course.StartDate.ToString("dd.MM.yyyy")</td>
 
                         <td class="text-end">@course.Hours</td>
 
@@ -93,13 +95,36 @@ else if (Model.ViewMode == "table")
                             }
                         </td>
 
+                        <td>
+                            <div class="d-flex gap-2">
+
+                                <a asp-page="./Details"
+                                   asp-route-id="@course.Id"
+                                   class="btn btn-primary btn-sm">
+                                    Деталі
+                                </a>
+
+                                <form method="post"
+                                      asp-page-handler="Delete"
+                                      asp-route-id="@course.Id"
+                                      asp-route-view="@Model.ViewMode"
+                                      onsubmit="return confirm('Видалити цей курс?');">
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm">
+                                        Видалити
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
                     </tr>
                 }
-
             </tbody>
 
         </table>
-
     </div>
 }
 else

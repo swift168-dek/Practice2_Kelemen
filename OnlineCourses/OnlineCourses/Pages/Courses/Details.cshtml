@@ -1,20 +1,70 @@
-﻿@page "{name?}"
+﻿@page "{id:int}"
 @model OnlineCourses.Pages.Courses.DetailsModel
 @{
-    ViewData["Title"] = "Інформація про курс";
+    ViewData["Title"] = "Деталі курсу";
 }
 
-<h1>Інформація про курс</h1>
+<h1>Деталі курсу</h1>
 
-@if (string.IsNullOrEmpty(Model.CourseName))
-{
-    <p>Вкажіть назву курсу в адресному рядку.</p>
-}
-else
-{
-    <p>Інформація про: @Model.CourseName</p>
-}
+<div class="card course-card mt-4">
+    <div class="card-body">
 
-<a asp-page="/Courses/Index">
-    Повернутися до списку курсів
-</a>
+        <h2>@Model.Course.Title</h2>
+
+        <hr />
+
+        <p>
+            <strong>ID:</strong>
+            @Model.Course.Id
+        </p>
+
+        <p>
+            <strong>Викладач:</strong>
+            @Model.Course.InstructorName
+        </p>
+
+        <p>
+            <strong>Дата початку:</strong>
+            @Model.Course.StartDate.ToString("dd.MM.yyyy")
+        </p>
+
+        <p>
+            <strong>Кількість годин:</strong>
+            @Model.Course.Hours
+        </p>
+
+        <p>
+            <strong>Вартість:</strong>
+
+            @if (Model.Course.Cost == 0)
+            {
+                <span class="badge bg-success">
+                    Безкоштовно
+                </span>
+            }
+            else
+            {
+                @Model.Course.Cost.ToString("N2")
+                <span> грн</span>
+            }
+        </p>
+
+        <p>
+            <strong>Статус:</strong>
+
+            @if (Model.Course.IsAvailable)
+            {
+                <span class="text-success">Запис відкрито</span>
+            }
+            else
+            {
+                <span class="text-danger">Запис закрито</span>
+            }
+        </p>
+
+        <a asp-page="./Index" class="btn btn-secondary">
+            Повернутися до списку
+        </a>
+
+    </div>
+</div>

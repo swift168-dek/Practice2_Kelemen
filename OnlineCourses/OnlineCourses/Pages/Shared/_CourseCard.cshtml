@@ -1,18 +1,25 @@
 ﻿@model Course
 
 <div class="card course-card h-100">
+
     <div class="card-body">
 
         <h5 class="card-title">@Model.Title</h5>
 
-        <p><strong>Викладач:</strong> @Model.InstructorName</p>
+        <p>
+            <strong>Викладач:</strong>
+            @Model.InstructorName
+        </p>
 
         <p>
             <strong>Дата початку:</strong>
             @Model.StartDate.ToString("dd.MM.yyyy")
         </p>
 
-        <p><strong>Тривалість:</strong> @Model.Hours год.</p>
+        <p>
+            <strong>Тривалість:</strong>
+            @Model.Hours год.
+        </p>
 
         @if (Model.Cost == 0)
         {
@@ -36,5 +43,27 @@
             <span class="text-danger">Запис закрито</span>
         }
 
+        <div class="d-flex gap-2 mt-3">
+
+            <a asp-page="/Courses/Details"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary">
+                Деталі
+            </a>
+
+            <form method="post"
+                  asp-page="/Courses/Index"
+                  asp-page-handler="Delete"
+                  asp-route-id="@Model.Id"
+                  asp-route-view="cards"
+                  onsubmit="return confirm('Видалити цей курс?');">
+
+                <button type="submit" class="btn btn-danger">
+                    Видалити
+                </button>
+
+            </form>
+
+        </div>
     </div>
 </div>

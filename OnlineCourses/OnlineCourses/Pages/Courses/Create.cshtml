@@ -1,0 +1,112 @@
+﻿@page
+@model OnlineCourses.Pages.Courses.CreateModel
+@{
+    ViewData["Title"] = "Додати курс";
+}
+
+<h1>Додати новий курс</h1>
+
+<div class="card course-card mt-4">
+    <div class="card-body">
+
+        <form method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Course.Title"
+                       class="form-label">
+                    Назва курсу
+                </label>
+
+                <input asp-for="Course.Title"
+                       class="form-control" />
+
+                <span asp-validation-for="Course.Title"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Course.InstructorName"
+                       class="form-label">
+                    Викладач
+                </label>
+
+                <input asp-for="Course.InstructorName"
+                       class="form-control" />
+
+                <span asp-validation-for="Course.InstructorName"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Course.StartDate"
+                       class="form-label">
+                    Дата початку
+                </label>
+
+                <input asp-for="Course.StartDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="Course.StartDate"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Course.Hours"
+                       class="form-label">
+                    Кількість годин
+                </label>
+
+                <input asp-for="Course.Hours"
+                       type="number"
+                       class="form-control" />
+
+                <span asp-validation-for="Course.Hours"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Course.Cost"
+                       class="form-label">
+                    Вартість (грн)
+                </label>
+
+                <input asp-for="Course.Cost"
+                       class="form-control" />
+
+                <span asp-validation-for="Course.Cost"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="form-check mb-4">
+
+                <input asp-for="Course.IsAvailable"
+                       class="form-check-input" />
+
+                <label asp-for="Course.IsAvailable"
+                       class="form-check-label">
+                    Запис відкрито
+                </label>
+
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Зберегти
+            </button>
+
+            <a asp-page="./Index" class="btn btn-secondary">
+                Скасувати
+            </a>
+
+        </form>
+    </div>
+</div>
